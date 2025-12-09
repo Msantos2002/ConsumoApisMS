@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ConsumoApisMS.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#F3F4F6">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="16">
+
+            <!-- Título -->
+            <Label
+                Text="Consumo de APIs - MS"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="#111827" />
+
+            <!-- API 1: JSONPlaceholder -->
+            <Frame
+                Padding="15"
+                CornerRadius="20"
+                HasShadow="True"
+                BackgroundColor="White">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="API 1 - JSONPlaceholder (post 1)"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#111827" />
+
+                    <Button
+                        Text="Llamar API 1"
+                        Command="{Binding CargarApi1Command}"
+                        BackgroundColor="#4F46E5"
+                        TextColor="White"
+                        CornerRadius="20" />
+
+                    <ScrollView HeightRequest="160">
+                        <Label
+                            Text="{Binding TextoApi1}"
+                            LineBreakMode="WordWrap"
+                            TextColor="#374151" />
+                    </ScrollView>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- API 2: PokeAPI -->
+            <Frame
+                Padding="15"
+                CornerRadius="20"
+                HasShadow="True"
+                BackgroundColor="White">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="API 2 - PokeAPI"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#111827" />
+
+                    <Label
+                        Text="Escribe el ID o nombre del Pokémon (ej: 1, bulbasaur, pikachu)"
+                        FontSize="12"
+                        TextColor="#6B7280" />
+
+                    <!-- Entrada para el Pokémon (OJO: sin CornerRadius en Entry) -->
+                    <Frame
+                        Padding="5"
+                        CornerRadius="12"
+                        BorderColor="#E5E7EB"
+                        BackgroundColor="#F9FAFB">
+                        <Entry
+                            Text="{Binding PokemonId}"
+                            Placeholder="Ejemplo: 1 o pikachu"
+                            FontSize="14"
+                            TextColor="#111827"
+                            PlaceholderColor="#9CA3AF" />
+                    </Frame>
+
+                    <Button
+                        Text="Buscar Pokémon"
+                        Command="{Binding CargarApi2Command}"
+                        BackgroundColor="#10B981"
+                        TextColor="White"
+                        CornerRadius="20" />
+
+                    <ScrollView HeightRequest="160">
+                        <Label
+                            Text="{Binding TextoApi2}"
+                            LineBreakMode="WordWrap"
+                            TextColor="#374151" />
+                    </ScrollView>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator
+                IsRunning="{Binding EstaCargando}"
+                IsVisible="{Binding EstaCargando}"
+                Color="#4F46E5"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
